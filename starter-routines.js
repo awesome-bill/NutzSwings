@@ -3,17 +3,19 @@
    your database, and you change them in the app (Edit on any routine). Editing this file only
    changes what a fresh account starts with, and routines you already have with the same name are skipped.
 
-   Weekly rhythm: 3 practice sessions + 3 workouts + 2 runs.
-     Mon  Workout A: Strength (lower body + pull)
-     Tue  Practice 1: Short game + putting, plus Run 2: Intervals
-     Wed  Workout B: Speed & power
-     Thu  Practice 2: Driver + putting
-     Fri  Workout C: Strength (upper body + rotation)
-     Sat  Practice 3: Scoring games (or play a round)
-     Sun  Run 1: Easy run
+   Objective: strength and running (spring 10K / half marathon). Golf practice is optional.
+   Weekly rhythm: 3 lifts + 3 runs, one rest or optional-golf day.
+     Mon  Lift A: Lower + pull (heavy day)
+     Tue  Run 1: Easy run
+     Wed  Lift B: Upper + core
+     Thu  Run 2: Quality run (intervals / tempo)
+     Fri  Lift C: Single-leg + posterior chain (light)
+     Sat  Rest, or optional golf practice
+     Sun  Run 3: Long run
+   The 16-week run progression lives in each run routine's notes and in the project plan doc.
 
-   Workouts are written for the home gym: rack and bench, barbell and plates (315 lb), trap bar, landmine,
-   dumbbells to 90 lb, pull-up bar, dip station, med balls. No cable machine.
+   Lifts are written for the home gym: rack and bench, barbell and plates (315 lb), trap bar, landmine,
+   dumbbells to 90 lb, pull-up bar, dip station. No cable machine.
 
    Practice drills have a score so you can see them improve:
      score 'made'    → result is how many out of `outOf` (higher is better), `target` is the goal
@@ -22,7 +24,7 @@
 window.STARTER_ROUTINES = [
   // ---------------- Practice ----------------
   {
-    kind: 'practice', sort: 1, day: 'Tue', name: 'Short game + putting',
+    kind: 'practice', sort: 1, day: '', name: 'Short game + putting',
     notes: 'Most strokes saved live inside 100 yards. Full pre-shot routine on every scored ball.',
     items: [
       { name: 'Landing-spot warm-up', area: 'Chipping', minutes: 10, score: 'none',
@@ -38,7 +40,7 @@ window.STARTER_ROUTINES = [
     ],
   },
   {
-    kind: 'practice', sort: 2, day: 'Thu', name: 'Driver + putting',
+    kind: 'practice', sort: 2, day: '', name: 'Driver + putting',
     notes: 'Goal is more fairways at the same speed. Pick a real target on every swing.',
     items: [
       { name: 'Warm-up: wedge to 7-iron', area: 'Irons', minutes: 15, score: 'none',
@@ -56,7 +58,7 @@ window.STARTER_ROUTINES = [
     ],
   },
   {
-    kind: 'practice', sort: 3, day: 'Sat', name: 'Scoring games',
+    kind: 'practice', sort: 3, day: '', name: 'Scoring games',
     notes: 'Pressure practice. One ball, no do-overs. Play a round instead if you can.',
     items: [
       { name: 'Warm-up: chips and putts', area: 'Chipping', minutes: 10, score: 'none',
@@ -76,62 +78,67 @@ window.STARTER_ROUTINES = [
 
   // ---------------- Workouts ----------------
   {
-    kind: 'workout', sort: 1, day: 'Mon', name: 'A: Strength (lower + pull)', focus: 'Strength',
-    notes: 'Leave 1–2 reps in the tank on every set. Add a little weight when all sets feel solid. Trap bar tops out at 315 lb; after that slow the lowering or add a pause.',
+    kind: 'workout', sort: 1, day: 'Mon', name: 'Lift A: Lower + pull', focus: 'Strength',
+    notes: 'Heavy day. Stop every set with 1–2 reps in reserve. Add a little weight when all sets feel solid. Trap bar tops out at 315 lb; after that slow the lowering or add a pause. Down weeks (run weeks 4, 8, 12) and taper: 2 sets each.',
     items: [
       { name: '90/90 hip switch', sets: 2, reps: '8', load: 'Warm-up' },
       { name: 'Open books', sets: 2, reps: '8/side', load: 'Warm-up' },
-      { name: 'Trap bar deadlift', sets: 4, reps: '5', load: '' },
+      { name: 'Trap bar deadlift', sets: 3, reps: '5', load: '' },
       { name: 'Rear-foot elevated split squat (dumbbells)', sets: 3, reps: '8/side', load: '' },
       { name: 'Pull-ups', sets: 3, reps: '6–8', load: 'Bodyweight' },
       { name: 'Single-arm dumbbell row (bench)', sets: 3, reps: '10/side', load: '' },
-      { name: 'Half-kneeling landmine press', sets: 3, reps: '8/side', load: '' },
+      { name: 'Single-leg calf raise', sets: 3, reps: '12/side', load: '' },
       { name: 'Farmer carry', sets: 3, reps: '30 s', load: '' },
     ],
   },
   {
-    kind: 'workout', sort: 2, day: 'Wed', name: 'B: Speed & power', focus: 'Speed',
-    notes: 'Every rep at full intent, full rest between sets (60–90 s). Stop when speed drops. Throw med balls into the back wall.',
-    items: [
-      { name: "World's greatest stretch", sets: 2, reps: '5/side', load: 'Warm-up' },
-      { name: 'Thoracic rotation', sets: 2, reps: '8/side', load: 'Warm-up' },
-      { name: 'Med ball rotational throw (into wall)', sets: 4, reps: '5/side', load: '' },
-      { name: 'Med ball slam', sets: 3, reps: '6', load: '' },
-      { name: 'Countermovement jump', sets: 3, reps: '5', load: 'Bodyweight' },
-      { name: 'Skater hop', sets: 3, reps: '5/side', load: 'Bodyweight' },
-      { name: 'Overspeed swings', sets: 3, reps: '5 each side', load: 'Light / normal' },
-      { name: 'Dead bug', sets: 2, reps: '8/side', load: '' },
-    ],
-  },
-  {
-    kind: 'workout', sort: 3, day: 'Fri', name: 'C: Strength (upper + rotation)', focus: 'Strength',
-    notes: 'Control the lowering on every rep. Rotation work is smooth, not max effort. Dips are optional.',
+    kind: 'workout', sort: 2, day: 'Wed', name: 'Lift B: Upper + core', focus: 'Strength',
+    notes: 'No heavy leg work, so Thursday’s quality run is fresh. 1–2 reps in reserve. Dips are optional. Down weeks and taper: 2 sets each.',
     items: [
       { name: 'Thread the needle', sets: 2, reps: '6/side', load: 'Warm-up' },
-      { name: 'Deep squat hold', sets: 2, reps: '30 s', load: 'Warm-up' },
-      { name: 'Goblet squat', sets: 3, reps: '8', load: '' },
-      { name: 'Barbell bench press (in rack)', sets: 3, reps: '8', load: '' },
-      { name: 'Romanian deadlift', sets: 3, reps: '8', load: '' },
-      { name: 'Chest-supported rear-delt fly (incline bench)', sets: 3, reps: '12', load: '' },
-      { name: 'Landmine rotation', sets: 3, reps: '8/side', load: '' },
+      { name: 'Barbell bench press (in rack)', sets: 3, reps: '6', load: '' },
+      { name: 'Barbell overhead press (in rack)', sets: 3, reps: '6', load: '' },
+      { name: 'Chest-supported dumbbell row (incline bench)', sets: 3, reps: '10', load: '' },
       { name: 'Dips (optional)', sets: 3, reps: '8', load: 'Bodyweight' },
+      { name: 'Chest-supported rear-delt fly (incline bench)', sets: 2, reps: '12', load: '' },
+      { name: 'Landmine rotation', sets: 3, reps: '8/side', load: '' },
       { name: 'Side plank', sets: 3, reps: '30 s/side', load: '' },
     ],
   },
   {
-    kind: 'workout', sort: 4, day: 'Sun', name: 'Run 1: Easy run', focus: 'Conditioning',
-    notes: 'Easy means you can talk in full sentences. Build over 6 weeks: 20, 25, 30, 25 (lighter), 35, 40 minutes. Add no more than about 10 minutes a week. If anything lingers past a day, repeat the week.',
+    kind: 'workout', sort: 3, day: 'Fri', name: 'Lift C: Single-leg + posterior chain', focus: 'Strength',
+    notes: 'Keep this one light (about 40 min) so Sunday’s long run is fresh. Stop well short of failure. Skip it in race week.',
+    items: [
+      { name: 'Deep squat hold', sets: 2, reps: '30 s', load: 'Warm-up' },
+      { name: 'Romanian deadlift', sets: 3, reps: '8', load: '' },
+      { name: 'Reverse lunge (dumbbells)', sets: 3, reps: '8/side', load: '' },
+      { name: 'Barbell hip thrust (bench)', sets: 3, reps: '8', load: '' },
+      { name: 'Single-leg calf raise', sets: 2, reps: '15/side', load: '' },
+      { name: 'Dead bug', sets: 2, reps: '8/side', load: '' },
+      { name: 'Hanging knee raise', sets: 2, reps: '10', load: '' },
+    ],
+  },
+  {
+    kind: 'workout', sort: 4, day: 'Tue', name: 'Run 1: Easy', focus: 'Conditioning',
+    notes: 'Conversational pace, full sentences. Minutes by week (starts Dec 7): 1) 20; 2) 20; 3) 25; 4) 20; 5) 25; 6) 30; 7) 30; 8) 25; 9) 30; 10) 30; 11) 35; 12) 30; 13) 35; 14) 35; 15) 30; 16) 20.',
     items: [
       { name: 'Easy run (minutes)', sets: 1, reps: '20 min', load: 'Easy pace' },
     ],
   },
   {
-    kind: 'workout', sort: 5, day: 'Tue', name: 'Run 2: Intervals', focus: 'Conditioning',
-    notes: 'Warm up 8–10 min easy, do the reps, cool down 5–10 min easy. Hard = about 5K effort, controlled. Weeks: 1) 15 min easy + 4 × 20 s strides; 2) 6 × 1 min / 1 min jog; 3) 6 × 1.5 min / 1.5 min jog; 4) 4 × 1 min / 1 min jog; 5) 5 × 2 min / 2 min jog; 6) 6 × 2 min / 2 min jog. Follows Monday lower body: if legs are heavy, run easy instead.',
+    kind: 'workout', sort: 5, day: 'Thu', name: 'Run 2: Quality', focus: 'Conditioning',
+    notes: 'Warm up 8–10 min easy, do the work, cool down 5–10 min easy. Interval effort about 5K; tempo about 10K to half-marathon effort. By week: 1) 15 min easy + 4 × 20 s strides; 2) 6 × 1 min / 1 min jog; 3) 6 × 1.5 min / 1.5 min jog; 4) 4 × 1 min / 1 min jog; 5) 5 × 2 min / 2 min jog; 6) 4 × 3 min / 2 min jog; 7) 10 min tempo; 8) 5 × 2 min / 2 min jog; 9) 15 min tempo; 10) 5 × 3 min / 2 min jog; 11) 20 min tempo; 12) 6 × 2 min / 2 min jog; 13) 2 × 10 min tempo / 2 min jog; 14) 4 × 5 min at 10K effort / 2 min jog; 15) 4 × 2 min / 2 min jog; 16) 15 min easy + 4 strides. If legs are heavy, run easy instead.',
     items: [
       { name: 'Easy warm-up run', sets: 1, reps: '8–10 min', load: 'Easy pace' },
-      { name: 'Hard reps (see weeks in notes)', sets: 6, reps: '1 min', load: '5K effort, jog recovery' },
+      { name: 'Quality work (see weeks in notes)', sets: 6, reps: '1 min', load: '5K effort, jog recovery' },
       { name: 'Easy cool-down run', sets: 1, reps: '5–10 min', load: 'Easy pace' },
+    ],
+  },
+  {
+    kind: 'workout', sort: 6, day: 'Sun', name: 'Run 3: Long', focus: 'Conditioning',
+    notes: 'Easy pace the whole way, even when it feels too slow. Minutes by week (starts Dec 7): 1) 25; 2) 30; 3) 35; 4) 30; 5) 40; 6) 45; 7) 50; 8) 40; 9) 55; 10) 60; 11) 70; 12) 55; 13) 70; 14) 80 (90 for a half marathon if it feels good); 15) 55; 16) race. Add no more than about 10 min a week.',
+    items: [
+      { name: 'Long run (minutes)', sets: 1, reps: '25 min', load: 'Easy pace' },
     ],
   },
 ];
